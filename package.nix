@@ -1,29 +1,30 @@
-{ lib
-, appimageTools
-, fetchurl
-, symlinkJoin
-, makeWrapper
-, stdenv
-, makeDesktopItem
-, jdk8
-, jdk17
-, jdk21
-, jdk25
-, libGL
-, vulkan-loader
-, glfw3-minecraft
-, openal
-, alsa-lib
-, libpulseaudio
-, pipewire
-, udev
-, libx11
-, libxcursor
-, libxext
-, libxrandr
-, libxxf86vm
-, xrandr
-, pciutils
+{
+  lib,
+  appimageTools,
+  fetchurl,
+  symlinkJoin,
+  makeWrapper,
+  stdenv,
+  makeDesktopItem,
+  jdk8,
+  jdk17,
+  jdk21,
+  jdk25,
+  libGL,
+  vulkan-loader,
+  glfw3-minecraft,
+  openal,
+  alsa-lib,
+  libpulseaudio,
+  pipewire,
+  udev,
+  libx11,
+  libxcursor,
+  libxext,
+  libxrandr,
+  libxxf86vm,
+  xrandr,
+  pciutils,
 }:
 
 let
@@ -42,16 +43,23 @@ let
   };
 
   system = stdenv.hostPlatform.system;
-  selectedSource = sources.${system} or (throw "Архитектура ${system} не поддерживается этим пакетом");
+  selectedSource =
+    sources.${system} or (throw "Архитектура ${system} не поддерживается этим пакетом");
 
-  jdks = [ jdk25 jdk21 jdk17 jdk8 ];
+  src = fetchurl {
+    url = selectedSource.url;
+    sha256 = selectedSource.hash;
+  };
 
-  appimageContents = appimageTools.extractType2 {
-    inherit pname version;
-    src = fetchurl {
-      url = selectedSource.url;
-      sha256 = selectedSource.hash;
-    };
+  jdks = [
+    jdk25
+    jdk21
+    jdk17
+    jdk8
+  ];
+
+  appimageContents = appimageTools.extract {
+    inherit pname version src;
   };
 
   desktopItem = makeDesktopItem {
@@ -64,12 +72,8 @@ let
   };
 
   appimage = appimageTools.wrapType2 {
-    inherit pname version;
-    src = fetchurl {
-      url = selectedSource.url;
-      sha256 = selectedSource.hash;
-    };
-    extraPkgs = pkgs: with pkgs; [
+    inherit pname version src;
+    extraPkgs = _: [
       libGL
       vulkan-loader
       glfw3-minecraft
@@ -102,13 +106,15 @@ symlinkJoin {
     cp ${desktopItem}/share/applications/* $out/share/applications/
 
     mkdir -p $out/share/icons/hicolor/256x256/apps
-    
     cp -L ${appimageContents}/.DirIcon $out/share/icons/hicolor/256x256/apps/${pname}.png
   '';
 
-  meta = with lib; {
+  meta = {
     description = "A fork of Prism Launcher with integrated Ely.by account support.";
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
     mainProgram = pname;
   };
 }
