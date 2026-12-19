@@ -29,16 +29,16 @@
 
 let
   pname = "pineconemc"; 
-  version = "11.1.2"; # UPDATE_VERSION
+  version = "12.0.0"; # UPDATE_VERSION
 
   sources = {
     x86_64-linux = {
-      url = "https://github.com/ElyPrismLauncher/Launcher/releases/download/11.1.2/PineconeMC-Linux-x86_64.AppImage"; # UPDATE_URL_X86
-      hash = "sha256-BoEptHLadljdd5GSUM+4jzjitDplq5IjngtacmupRE0="; # UPDATE_HASH_X86
+      url = "https://github.com/ElyPrismLauncher/Launcher/releases/download/12.0.0/PineconeMC-Linux-x86_64.AppImage"; # UPDATE_URL_X86
+      hash = "sha256-VLo86dasXb7PfxMj/KjYwGWIWau/TIP5CZVKYzPUcaM="; # UPDATE_HASH_X86
     };
     aarch64-linux = {
-      url = "https://github.com/ElyPrismLauncher/Launcher/releases/download/11.1.2/PineconeMC-Linux-aarch64.AppImage"; # UPDATE_URL_ARM
-      hash = "sha256-Q+/pQD0PRDiGBWVa8AhO2ldpiFFd+0pHhaK/iY/HHhA="; # UPDATE_HASH_ARM
+      url = "https://github.com/ElyPrismLauncher/Launcher/releases/download/12.0.0/PineconeMC-Linux-aarch64.AppImage"; # UPDATE_URL_ARM
+      hash = "sha256-+FDLo6ErmvLIlAdvUFrC1hCy5TIoMj+81czOnP1zrkQ="; # UPDATE_HASH_ARM
     };
   };
 
